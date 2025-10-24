@@ -14,3 +14,144 @@ body {
 }
 
 /* add styles here */
+/* ---------- RESET ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Open Sans', sans-serif;
+  background-color: #F0F4F8;
+  font-weight: 300;
+  color: #222;
+}
+
+/* ---------- NAVIGATION ---------- */
+nav {
+  background-image: url("images/logo.svg");
+  background-size: 60px;
+  background-repeat: no-repeat;
+  background-position: 10px 20px;
+  padding: 20px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+}
+
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  margin-left: 100px;
+  padding: 0;
+}
+
+nav li {
+  display: inline-block;
+  margin-right: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #51279b;
+  font-weight: 700;
+}
+
+nav a:hover {
+  color: #8662c7;
+  text-decoration: underline;
+}
+
+/* ---------- HERO SECTION ---------- */
+header {
+  background-color: #F0F4F8;
+  text-align: left;
+  padding: 100px 80px;
+}
+
+header h2 {
+  font-size: 48px;
+  font-weight: 800;
+  color: #2cb1bc;
+  margin: 0 0 10px 0;
+}
+
+header p {
+  font-size: 24px;
+  margin: 0 0 30px 0;
+  color: #5f6c7b;
+}
+
+header a {
+  background-color: #51279b;
+  color: #fff;
+  text-decoration: none;
+  padding: 15px 30px;
+  font-weight: 700;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+header a:hover {
+  background-color: #8662c7;
+}
+/* === FORCE 3 CARDS IN ONE ROW (OVERRIDES) === */
+
+/* 1) Try to make the cards' parent a 3-column grid */
+:where(.cards, .card-row, .cards-container) {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 40px;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important; /* 3 columns */
+  gap: 30px !important;
+  align-items: stretch;
+}
+
+/* 2) Robust fallback if the parent selector name is different — use floats */
+.card {
+  float: left !important;
+  width: calc(33.333% - 20px) !important;  /* 3 per row */
+  margin-right: 30px !important;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  border: 1px solid #e7e7e7;
+}
+
+/* Remove the extra right margin on each third card */
+.card:nth-child(3n) { margin-right: 0 !important; }
+
+/* Clear the float after the row so the next content doesn't slide up */
+.cards::after,
+.card-row::after,
+.cards-container::after,
+section::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* 3) Make card images consistent */
+.card img {
+  display: block;
+  width: 100% !important;
+  height: 240px !important;
+  object-fit: cover;
+}
+
+/* 4) Optional: keep them in one line on desktop; wrap only on narrow screens */
+@media (max-width: 900px) {
+  :where(.cards, .card-row, .cards-container) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important; /* 2 per row */
+  }
+  .card { width: calc(50% - 15px) !important; margin-right: 30px !important; }
+  .card:nth-child(2n) { margin-right: 0 !important; }
+}
+@media (max-width: 600px) {
+  :where(.cards, .card-row, .cards-container) {
+    grid-template-columns: 1fr !important; /* 1 per row */
+  }
+  .card { width: 100% !important; margin-right: 0 !important; float: none !important; }
+}
